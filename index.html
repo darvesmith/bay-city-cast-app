@@ -451,7 +451,7 @@
         <section aria-labelledby="patron-teaser-title">
           <div class="section-head"><h2 id="patron-teaser-title">Become a Patron</h2><div class="rule" aria-hidden="true"></div></div>
           <div class="card"><div class="pad">
-            <p>Patron packages support CAST all season long — and patrons can request their seats right here in the app. Packages run from <strong>$150</strong> to <strong>$3,000</strong>.</p>
+            <p>Patron packages support CAST all season long — and patrons can reserve their seats right here in the app. Packages run from <strong>$150</strong> to <strong>$3,000</strong>.</p>
             <div class="btn-row">
               <button class="btn btn-gold" type="button" data-goto="season">See Patron Packages</button>
             </div>
@@ -599,71 +599,57 @@
         </section>
       </main>
 
-      <!-- ============ SEAT REQUESTS ============ -->
-      <main class="view" id="view-seats" tabindex="-1" aria-label="Request Patron Seats">
+      <!-- ============ PATRON SEATS ============ -->
+      <main class="view" id="view-seats" tabindex="-1" aria-label="Reserve Patron Seats">
         <section aria-labelledby="seats-title" style="margin-top:14px">
-          <div class="section-head"><h2 id="seats-title">Request Patron Seats</h2><div class="rule" aria-hidden="true"></div></div>
+          <div class="section-head"><h2 id="seats-title">Reserve Patron Seats</h2><div class="rule" aria-hidden="true"></div></div>
 
           <div class="form-note" style="margin-bottom:16px">
-            <p><strong>For patron package holders.</strong> If you have a CAST patron package, send your seat request here and the box office will reserve your seats — we'll confirm by email. Don't have a package? <a href="https://casttx.booktix.com" target="_blank" rel="noopener">Buy tickets on BookTix</a> instead.</p>
+            <p><strong>For 2027 patron package holders.</strong> Reserve your seats for the whole season right here — first up is <strong>Night on Broadway: Hooray for Hollywood!</strong>, January 21–24 and 26, 28–30. Dinner theatre, only 51 seats a night, dinner included with your patron tickets.</p>
           </div>
 
-          <div class="card"><div class="pad">
-            <form id="seat-form" novalidate>
-              <div class="field" id="f-name">
-                <label for="in-name">Your name</label>
-                <input id="in-name" name="name" type="text" autocomplete="name" required />
-                <p class="err-msg">Please enter your name.</p>
-              </div>
+          <div class="btn-row" style="margin-bottom:16px">
+            <a class="btn btn-red" href="#seats-reserve-card" style="font-size:1.15rem">Reserve My Seats</a>
+            <a class="btn btn-gold" href="mailto:info@baycitycast.com?subject=Patron%20seats" style="font-size:1.15rem">Message the Box Office</a>
+          </div>
 
-              <div class="field" id="f-email">
-                <label for="in-email">Email address <span class="hint">— we'll confirm your seats here</span></label>
-                <input id="in-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+          <div class="card" id="seats-reserve-card"><div class="pad">
+            <div id="seats-remembered" hidden>
+              <p id="seats-welcome" style="font-size:1.15rem"></p>
+              <div class="btn-row">
+                <a class="btn btn-red" id="seats-reserve-link" href="#" target="_blank" rel="noopener" style="font-size:1.15rem">Reserve My Seats</a>
+                <a class="btn btn-gold" href="mailto:info@baycitycast.com?subject=Patron%20seats" style="font-size:1.15rem">Message the Box Office</a>
+              </div>
+              <p style="margin:12px 0 0"><button type="button" id="seats-reset" style="appearance:none;background:none;border:0;padding:10px 6px;min-height:44px;font:inherit;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px">Not you? Use a different email</button></p>
+            </div>
+
+            <form id="seats-email-form" novalidate>
+              <div class="field" id="f-seats-email">
+                <label for="in-seats-email">Your email address <span class="hint">— the one on your patron package</span></label>
+                <input id="in-seats-email" name="email" type="email" autocomplete="email" inputmode="email" required style="font-size:1.15rem" />
                 <p class="err-msg">Please enter a valid email address.</p>
               </div>
-
-              <div class="field">
-                <label for="in-show">Show</label>
-                <select id="in-show" name="show">
-                  <option value="A Christmas Carol" selected>A Christmas Carol</option>
-                </select>
-              </div>
-
-              <div class="field" id="f-perf">
-                <label for="in-perf">Performance</label>
-                <select id="in-perf" name="performance" required>
-                  <option value="" selected disabled>Choose a performance…</option>
-                  <option value="Friday, November 13, 2026 — 7:00 p.m.">Friday, Nov 13 — 7:00 p.m.</option>
-                  <option value="Saturday, November 14, 2026 — 7:00 p.m.">Saturday, Nov 14 — 7:00 p.m.</option>
-                  <option value="Sunday, November 15, 2026 — 2:00 p.m. matinee">Sunday, Nov 15 — 2:00 p.m. matinee</option>
-                  <option value="Thursday, November 19, 2026 — 7:00 p.m.">Thursday, Nov 19 — 7:00 p.m.</option>
-                  <option value="Friday, November 20, 2026 — 7:00 p.m.">Friday, Nov 20 — 7:00 p.m.</option>
-                  <option value="Saturday, November 21, 2026 — 7:00 p.m.">Saturday, Nov 21 — 7:00 p.m.</option>
-                </select>
-                <p class="err-msg">Please choose a performance.</p>
-              </div>
-
-              <div class="field">
-                <label id="seats-label">Number of seats</label>
-                <div class="stepper" role="group" aria-labelledby="seats-label">
-                  <button type="button" id="seat-minus" aria-label="One fewer seat">−</button>
-                  <output id="seat-count" aria-live="polite">2</output>
-                  <button type="button" id="seat-plus" aria-label="One more seat">+</button>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="in-notes">Seating preference / notes <span class="hint">(optional)</span></label>
-                <textarea id="in-notes" name="notes" placeholder="e.g. Front row if possible, aisle seats, wheelchair accessible…"></textarea>
-              </div>
-
-              <button class="btn btn-red" type="submit">Send Request by Email</button>
-              <p style="margin:0; font-size:0.93rem; color:var(--ink-soft)">Tapping send opens your email app with the request filled in, addressed to the CAST box office — just press send there. Requests are confirmed by email.</p>
+              <button class="btn btn-red" type="submit" id="seats-send-code" style="font-size:1.15rem">Send Me a Code</button>
+              <p style="margin:10px 0 0; font-size:0.98rem; color:var(--ink-soft)">We'll email you a 6-digit code to prove it's you. This phone will remember you after that — no sign-in needed next time.</p>
             </form>
+
+            <form id="seats-code-form" novalidate hidden>
+              <p id="seats-code-note" style="font-size:1.1rem"></p>
+              <div class="field" id="f-seats-code">
+                <label for="in-seats-code">6-digit code</label>
+                <input id="in-seats-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required style="font-size:1.6rem; letter-spacing:0.35em; text-align:center" />
+                <p class="err-msg">Please enter the 6-digit code from your email.</p>
+              </div>
+              <button class="btn btn-red" type="submit" id="seats-verify" style="font-size:1.15rem">Verify</button>
+              <p style="margin:12px 0 0"><button type="button" id="seats-resend" style="appearance:none;background:none;border:0;padding:10px 6px;min-height:44px;font:inherit;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px">Send a new code</button>
+              <button type="button" id="seats-change-email" style="appearance:none;background:none;border:0;padding:10px 6px;min-height:44px;font:inherit;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px">Use a different email</button></p>
+            </form>
+
+            <p id="seats-status" role="status" style="margin:14px 0 0; font-size:1.05rem"></p>
           </div></div>
 
-          <div class="form-note" id="sent-note" role="status" style="margin-top:16px">
-            <p><strong>Your email app should now be open</strong> with your request ready to go. Once you've sent it, the box office will confirm your seats by email. Didn't open? Email us directly at <a href="mailto:darvesmith@baycitycast.com">darvesmith@baycitycast.com</a>.</p>
+          <div class="form-note" style="margin-top:16px">
+            <p>Don't have a 2027 patron package yet? <a href="https://www.zeffy.com/ticketing/2027-cast-patron-packages-2" target="_blank" rel="noopener">Become a patron</a> and reserve before tickets go on sale to the public January 4. Questions? Email <a href="mailto:info@baycitycast.com">info@baycitycast.com</a>.</p>
           </div>
         </section>
       </main>
@@ -738,6 +724,9 @@
         <button type="button" role="tab" data-tab="season" aria-selected="false" aria-controls="view-season">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h20M4 4v13a3 3 0 0 0 6 0V4M14 4v13a3 3 0 0 0 6 0V4M2 21h20" stroke-linecap="round"/></svg>
           Season</button>
+        <button type="button" role="tab" data-tab="seats" aria-selected="false" aria-controls="view-seats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6M4 11a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2M4 11h16M6 16v4M18 16v4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Seats</button>
         <button type="button" role="tab" data-tab="support" aria-selected="false" aria-controls="view-support">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4z" stroke-linejoin="round"/></svg>
           Support</button>
@@ -796,62 +785,106 @@
           else cd.textContent = "The 2027 season has been revealed — see the Season tab soon!";
         }
 
-        /* ---------- Seat stepper ---------- */
-        var count = 2, MIN = 1, MAX = 10;
-        var out = document.getElementById("seat-count");
-        function renderCount() { out.textContent = count; }
-        document.getElementById("seat-minus").addEventListener("click", function () { if (count > MIN) { count--; renderCount(); } });
-        document.getElementById("seat-plus").addEventListener("click", function () { if (count < MAX) { count++; renderCount(); } });
-        renderCount();
+        /* ---------- Patron Seats: email code + remember me ---------- */
+        (function initPatronSeats() {
+          var BACKEND = "https://script.google.com/macros/s/AKfycbw6E_AHrQ8CjHHbYS4gkH3HjKKAJ5HHAMCe_5WJPY3ydYJfxdswxqaY0V1tTlgDi-y97w/exec";
+          var KEY = "castPatronSeats";
+          var remembered = document.getElementById("seats-remembered");
+          var emailForm = document.getElementById("seats-email-form");
+          var codeForm = document.getElementById("seats-code-form");
+          var status = document.getElementById("seats-status");
+          var pendingEmail = "";
+          var requireCode = true;
 
-        /* ---------- Seat request form -> pre-filled email ---------- */
-        var form = document.getElementById("seat-form");
-        function setInvalid(id, bad) { document.getElementById(id).classList.toggle("invalid", bad); return !bad; }
-        form.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var name = document.getElementById("in-name").value.trim();
-          var email = document.getElementById("in-email").value.trim();
-          var show = document.getElementById("in-show").value;
-          var perf = document.getElementById("in-perf").value;
-          var notes = document.getElementById("in-notes").value.trim();
-
-          var ok = true;
-          ok = setInvalid("f-name", !name) && ok;
-          ok = setInvalid("f-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
-          ok = setInvalid("f-perf", !perf) && ok;
-          if (!ok) {
-            var firstBad = form.querySelector(".field.invalid input, .field.invalid select");
-            if (firstBad) firstBad.focus();
-            return;
+          function setStatus(msg) { status.textContent = msg || ""; }
+          function callBackend(params, done) {
+            var cb = "castSeatsCb" + Math.random().toString(36).slice(2);
+            var script = document.createElement("script");
+            var timer = setTimeout(function () { cleanup(); done(null); }, 20000);
+            function cleanup() { clearTimeout(timer); delete window[cb]; if (script.parentNode) script.parentNode.removeChild(script); }
+            window[cb] = function (data) { cleanup(); done(data); };
+            params.callback = cb;
+            var qs = Object.keys(params).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+            script.src = BACKEND + "?" + qs;
+            script.onerror = function () { cleanup(); done(null); };
+            document.head.appendChild(script);
+          }
+          function showRemembered(data) {
+            emailForm.hidden = true; codeForm.hidden = true; remembered.hidden = false;
+            document.getElementById("seats-welcome").textContent =
+              (data.firstName ? "Welcome back, " + data.firstName + "! " : "Welcome back! ") +
+              "Your " + (data.packageName || "patron") + " package seats are ready.";
+            document.getElementById("seats-reserve-link").href = data.link;
+            setStatus("");
+          }
+          function showEmailForm() {
+            remembered.hidden = true; codeForm.hidden = true; emailForm.hidden = false;
+          }
+          function saveAndShow(data) {
+            try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+            showRemembered(data);
+          }
+          function handleResult(data) {
+            if (!data) { setStatus("We couldn't reach the box office system. Please check your connection and try again."); return; }
+            if (data.ok && data.link) { saveAndShow(data); return; }
+            setStatus(data.error || "Something went wrong. Please try again, or email info@baycitycast.com.");
           }
 
-          var subject = "Patron Seat Request — " + show;
-          var lines = [
-            "Patron seat request from the CAST app",
-            "",
-            "Name: " + name,
-            "Email: " + email,
-            "Show: " + show,
-            "Performance: " + perf,
-            "Number of seats: " + count
-          ];
-          if (notes) lines.push("Seating preference / notes: " + notes);
-          var body = lines.join("\n");
+          var saved = null;
+          try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+          if (saved && saved.link) showRemembered(saved);
 
-          var href = "mailto:darvesmith@baycitycast.com"
-            + "?subject=" + encodeURIComponent(subject)
-            + "&body=" + encodeURIComponent(body);
-          document.getElementById("sent-note").classList.add("show");
-          window.location.href = href;
-        });
-        ["in-name", "in-email", "in-perf"].forEach(function (id) {
-          document.getElementById(id).addEventListener("input", function () {
-            this.closest(".field").classList.remove("invalid");
+          callBackend({ action: "ping" }, function (data) {
+            if (data && data.ok) {
+              requireCode = data.requireCode !== false;
+              if (!requireCode) {
+                document.getElementById("seats-send-code").textContent = "Reserve My Seats";
+              }
+            }
           });
-          document.getElementById(id).addEventListener("change", function () {
-            this.closest(".field").classList.remove("invalid");
+
+          emailForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var email = document.getElementById("in-seats-email").value.trim().toLowerCase();
+            var bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            document.getElementById("f-seats-email").classList.toggle("invalid", bad);
+            if (bad) return;
+            pendingEmail = email;
+            setStatus(requireCode ? "Sending your code…" : "Looking up your package…");
+            if (!requireCode) { callBackend({ action: "lookup", email: email }, handleResult); return; }
+            callBackend({ action: "requestCode", email: email }, function (data) {
+              if (!data || !data.ok) { handleResult(data); return; }
+              if (data.link) { saveAndShow(data); return; }
+              emailForm.hidden = true; codeForm.hidden = false;
+              document.getElementById("seats-code-note").textContent =
+                "We emailed a 6-digit code to " + email + ". Enter it here:";
+              setStatus("If that email is on a paid 2027 patron package, the code is on its way. Check spam if you don't see it in a minute.");
+              document.getElementById("in-seats-code").focus();
+            });
           });
-        });
+
+          codeForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var code = document.getElementById("in-seats-code").value.trim();
+            var bad = !/^\d{6}$/.test(code);
+            document.getElementById("f-seats-code").classList.toggle("invalid", bad);
+            if (bad) return;
+            setStatus("Checking your code…");
+            callBackend({ action: "verify", email: pendingEmail, code: code }, handleResult);
+          });
+
+          document.getElementById("seats-resend").addEventListener("click", function () {
+            setStatus("Sending a new code…");
+            callBackend({ action: "requestCode", email: pendingEmail }, function (data) {
+              setStatus(data && data.ok ? "A new code is on its way to " + pendingEmail + "." : "We couldn't send a new code. Please try again in a bit.");
+            });
+          });
+          document.getElementById("seats-change-email").addEventListener("click", function () { setStatus(""); showEmailForm(); });
+          document.getElementById("seats-reset").addEventListener("click", function () {
+            try { localStorage.removeItem(KEY); } catch (e) {}
+            setStatus(""); showEmailForm();
+          });
+        })();
 
         /* ---------- Refresh: button + pull-to-refresh fallback ---------- */
         function doRefresh() {
